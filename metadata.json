@@ -1,0 +1,6 @@
+{
+  "name": "Galaksi Cinta Untukmu",
+  "description": "Hadiah interaktif galaksi cinta 3D dengan hati partikel bercahaya, pesan romantis mengorbit, dan kartu kenangan yang bisa dipersonalisasi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

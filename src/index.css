@@ -1,0 +1,219 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #050208;
+    color: #fdf2f4;
+    font-family: var(--font-sans);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.galaxy-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.galaxy-scroll::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 9999px;
+}
+
+.galaxy-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 118, 168, 0.35);
+  border-radius: 9999px;
+}
+
+.galaxy-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 118, 168, 0.55);
+}
+
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes softFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-modal-enter {
+  animation: modalEnter 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-soft-fade-up {
+  animation: softFadeUp 420ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes twinkleStar {
+  0%,
+  100% {
+    opacity: 0.28;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.22);
+  }
+}
+
+@keyframes floatDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(10px, -18px, 0);
+  }
+}
+
+@keyframes nebulaPulse {
+  0%,
+  100% {
+    opacity: 0.36;
+    transform: translate3d(-50%, 0, 0) scale(1);
+  }
+  50% {
+    opacity: 0.56;
+    transform: translate3d(-50%, 0, 0) scale(1.06);
+  }
+}
+
+@keyframes heartbeatSoft {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  18% {
+    transform: scale(1.09);
+  }
+  32% {
+    transform: scale(1);
+  }
+  46% {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes heartbeatGlow {
+  0%,
+  100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 18px rgba(255, 78, 146, 0.65));
+  }
+  50% {
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 34px rgba(255, 110, 174, 0.95));
+  }
+}
+
+@keyframes orbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes burstHeart {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.3) rotate(0deg);
+  }
+  18% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--dx), var(--dy), 0) scale(var(--sc)) rotate(var(--rot));
+  }
+}
+
+.animate-twinkle-star {
+  animation: twinkleStar 3.2s ease-in-out infinite;
+}
+
+.animate-float-drift {
+  animation: floatDrift 9s ease-in-out infinite;
+}
+
+.animate-nebula-pulse {
+  animation: nebulaPulse 6s ease-in-out infinite;
+}
+
+.animate-heartbeat-soft {
+  animation: heartbeatSoft 2.4s ease-in-out infinite;
+}
+
+.animate-heartbeat-glow {
+  animation: heartbeatGlow 1.9s ease-in-out infinite;
+}
+
+.animate-orbit-spin {
+  animation: orbitSpin 8s linear infinite;
+}
+
+.animate-orbit-spin-reverse {
+  animation: orbitSpinReverse 6s linear infinite;
+}
+
+.animate-orbit-spin-slow {
+  animation: orbitSpin 12s linear infinite;
+}
+
+.animate-burst-heart {
+  animation: burstHeart 1300ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-modal-enter,
+  .animate-soft-fade-up,
+  .animate-twinkle-star,
+  .animate-float-drift,
+  .animate-nebula-pulse,
+  .animate-heartbeat-soft,
+  .animate-heartbeat-glow,
+  .animate-orbit-spin,
+  .animate-orbit-spin-reverse,
+  .animate-orbit-spin-slow,
+  .animate-burst-heart {
+    animation: none;
+  }
+}
